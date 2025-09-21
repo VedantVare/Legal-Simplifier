@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Legal Document Demystifier</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^0.7.0",
+    "marked": "https://esm.sh/marked@^4.0.0",
+    "pdfjs-dist/build/pdf.mjs": "https://esm.sh/pdfjs-dist@3.4.120/build/pdf.mjs",
+    "pdfjs-dist/": "https://aistudiocdn.com/pdfjs-dist@^5.4.149/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      </div>
+      <h1>Legal Eagle AI</h1>
+      <p>Your AI assistant for demystifying complex legal documents.</p>
+    </header>
+    
+    <section id="input-section" class="card">
+      <div class="file-upload-container">
+        <label for="file-upload" class="file-upload-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span>Upload Document (.txt, .pdf)</span>
+        </label>
+        <input type="file" id="file-upload" accept=".txt,.pdf" class="hidden">
+        <div id="file-display-area" class="file-display hidden">
+          <span id="file-name"></span>
+          <button id="remove-file-btn" title="Remove file">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+      
+      <div class="divider">OR</div>
+
+      <div class="textarea-header">
+        <h3>Paste Your Document</h3>
+        <button id="clear-btn" title="Clear text">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+        </button>
+      </div>
+      <textarea id="legal-text" placeholder="Paste your terms of service, contract, or any other legal text here..." rows="15" aria-label="Legal document text area"></textarea>
+      <button id="demystify-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>Demystify Document</span>
+      </button>
+    </section>
+    
+    <section id="output-section" class="card hidden">
+      <div id="loader" class="loader"></div>
+      <div id="result"></div>
+    </section>
+
+  </main>
+  <footer>
+    <p>Disclaimer: This AI tool provides simplified explanations and is not a substitute for professional legal advice. Always consult with a qualified lawyer for critical matters.</p>
+  </footer>
+  <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

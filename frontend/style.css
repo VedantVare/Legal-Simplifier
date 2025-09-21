@@ -1,0 +1,329 @@
+:root {
+  --primary-color: #1a237e; /* Deep Indigo */
+  --secondary-color: #3f51b5; /* Indigo */
+  --accent-color: #fbc02d; /* Gold/Yellow */
+  --background-color: #f5f7fa;
+  --text-color: #333;
+  --light-text-color: #666;
+  --card-background: #ffffff;
+  --border-color: #e0e0e0;
+  --border-radius: 12px;
+  --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  --font-family-sans: 'Inter', sans-serif;
+  --font-family-serif: 'Playfair Display', serif;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+main {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+header {
+  text-align: center;
+}
+
+header .logo svg {
+  color: var(--primary-color);
+  stroke-width: 1.5;
+}
+
+header h1 {
+  font-family: var(--font-family-serif);
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  margin: 0.5rem 0;
+}
+
+header p {
+  color: var(--light-text-color);
+  font-size: 1.1rem;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: var(--card-background);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  border: 1px solid var(--border-color);
+}
+
+#input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.textarea-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.textarea-header h3 {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 1.2rem;
+}
+
+#clear-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--light-text-color);
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+#clear-btn:hover {
+  background-color: #f1f1f1;
+  color: var(--text-color);
+}
+
+textarea#legal-text {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-family: var(--font-family-sans);
+  font-size: 1rem;
+  box-sizing: border-box;
+  resize: vertical;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+textarea#legal-text:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(26, 35, 126, 0.1);
+}
+
+button#demystify-btn {
+  background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+  color: white;
+  border: none;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 6px rgba(63, 81, 181, 0.2);
+}
+
+button#demystify-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(63, 81, 181, 0.3);
+}
+
+button#demystify-btn:disabled {
+  background: #9fa8da;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- Output & Accordion --- */
+#output-section {
+  padding: 1rem 2rem 2rem 2rem;
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--border-color);
+}
+.accordion-item:last-child {
+  border-bottom: none;
+}
+
+.accordion-header {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 1.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--primary-color);
+}
+
+.accordion-header .chevron {
+  transition: transform 0.3s ease-in-out;
+  color: var(--secondary-color);
+}
+
+.accordion-item.active .chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease-in-out;
+}
+.accordion-content-inner {
+  padding: 0 0 1.5rem 0;
+  line-height: 1.7;
+}
+
+.accordion-content-inner ul {
+  padding-left: 20px;
+  margin: 0;
+}
+.accordion-content-inner li {
+  margin-bottom: 0.75rem;
+}
+
+.error-message {
+  color: #c62828;
+  font-weight: 500;
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 1rem;
+  color: var(--light-text-color);
+  font-size: 0.9rem;
+}
+
+/* --- Generic & Loader --- */
+.hidden {
+  display: none;
+}
+
+.loader {
+  border: 5px solid #e3e7f0;
+  border-top: 5px solid var(--primary-color);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 2rem auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- File Upload --- */
+.file-upload-container {
+  text-align: center;
+}
+
+.file-upload-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #f0f4ff;
+  color: var(--primary-color);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  font-weight: 500;
+}
+
+.file-upload-label:hover {
+  background-color: #e3eaff;
+  border-color: var(--secondary-color);
+}
+
+.file-display {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: #f5f5f5;
+  border-radius: var(--border-radius);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-color);
+}
+
+#file-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 1rem;
+}
+
+#remove-file-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--light-text-color);
+  padding: 0.25rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+#remove-file-btn:hover {
+  background-color: #e0e0e0;
+  color: var(--text-color);
+}
+
+.divider {
+  text-align: center;
+  color: var(--light-text-color);
+  font-weight: 500;
+  margin: 0;
+  position: relative;
+}
+.divider::before, .divider::after {
+  content: '';
+  position: absolute;
+  width: 40%;
+  height: 1px;
+  background-color: var(--border-color);
+  top: 50%;
+}
+.divider::before {
+  left: 0;
+}
+.divider::after {
+  right: 0;
+}
+
+
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+  main {
+    gap: 1.5rem;
+  }
+  .card, #output-section {
+    padding: 1.5rem;
+  }
+  header h1 {
+    font-size: 2rem;
+  }
+}
