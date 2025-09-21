@@ -1,32 +1,23 @@
-openapi: 3.1.0
-info:
-  title: Legal Document Simplifier API
-  version: 1.0.0
-servers:
-  - url: https://YOUR_CLOUD_RUN_URL  # Replace after deploy
-paths:
-  /ocr:
-    post:
-      summary: Upload PDF and extract text
-      requestBody:
-        required: true
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              properties:
-                file:
-                  type: string
-                  format: binary
-      responses:
-        '200':
-          description: Extracted text
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  extracted_text:
-                    type: string
-        '400':
-          description: Bad request
+steps:
+# Step 1: Build Docker image and push to GCR
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['build', '-t', 'gcr.io/$PROJECT_ID/legal-simplifier', '.']
+
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', 'gcr.io/$PROJECT_ID/legal-simplifier']
+
+# Step 2: Deploy to Cloud Run
+- name: 'gcr.io/cloud-builders/gcloud'
+  args:
+    [
+      'run', 'deploy', 'legal-simplifier',
+      '--image', 'gcr.io/$PROJECT_ID/legal-simplifier',
+      '--platform', 'managed',
+      '--region', 'asia-south1',
+      '--allow-unauthenticated',
+      '--set-env-vars', 'BUCKET_NAME=gs://$PROJECT_ID-legal-docs'
+    ]
+
+# Use default logging (no custom logs bucket needed)
+options:
+  logging: CLOUD_LOGGING_ONLY
